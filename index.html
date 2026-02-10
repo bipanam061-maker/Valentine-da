@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be Mine ðŸ’–</title>
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+  {
+.heart{position:absolute;font-size:30px;animation:floatUp 6s linear infinite;pointer-events:none;}
+@keyframes floatUp{0%{transform: translateY(0) scale(1); opacity:1;}100%{transform: translateY(-800px) scale(1.5); opacity:0;}}
+.confetti{position:absolute;width:10px;height:10px;opacity:0.8;animation:confettiFall 3s linear infinite;}
+@keyframes confettiFall{0%{transform: translateY(0) rotate(0deg);}100%{transform: translateY(1000px) rotate(360deg);}}
+.card{position:relative;z-index:10;text-align:center;color:white;padding:50px;max-width:90%;}
+.card h1{font-size:80px;margin-bottom:40px;line-height:1.2;}
+.card p{font-size:36px;margin-bottom:30px;line-height:1.3;}
+.card .hearts{font-size:80px;margin-top:30px;}
+button{padding:10px 20px;border:none;border-radius:20px;font-size:18px;cursor:pointer;}
+.yes{background:#ff4d6d;color:white;margin-right:15px;}
+.no{background:#ddd;}
+</style>
+h1 {
+  font-size: 42px;   /* will you be my valentine ? */
+}
+
+.name {
+  font-size: 24px;   /* Bipana Thapa Magar */
+  font-weight: 600;
+}
+
+.subtitle {
+  font-size: 20px;   /* Yes  No*/
+}
+</head>
+<body>
+
+<div class="card">
+  <h1>Will you be my Valentine? ðŸ’–</h1>
+  <div class="name">Bipana Thapa magar ðŸŒ¸</div>
+  <p> A little question from my heart 💘¥¹</p>
+
+  <button class="yes" onclick="yesClick()">Yes ðŸ’•</button>
+  <button class="no" onmouseover="moveNo()">No ðŸ˜…</button>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function yesClick(){
+  document.body.innerHTML = `
+    <div class="card">
+      <h1>Moti said YES! ðŸ’–ðŸ’</h1>
+      <p>You just made my world brighter ðŸ¥°</p>
+      <p>Happy Valentineâ€™s Day! ðŸŒ¹ðŸ’Œ</p>
+      <p>I can't wait to make amazing memories together âœ¨â¤ï¸</p>
+      <div class="hearts">ðŸ’•ðŸ’–ðŸ’žðŸ’“ðŸ’—</div>
+    </div>
+  `;
+  document.getElementById('bgMusic')?.play();
+
+  for(let i=0;i<30;i++){
+    let heart=document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*window.innerWidth+'px';
+    heart.style.fontSize=(20+Math.random()*40)+'px';
+    heart.innerText='ðŸ’–';
+    document.body.appendChild(heart);
+  }
+
+  for(let i=0;i<50;i++){
+    let conf=document.createElement('div');
+    conf.className='confetti';
+    conf.style.left=Math.random()*window.innerWidth+'px';
+    conf.style.backgroundColor=['#fff','#ff0','#ff4d6d','#ff7eb3'][Math.floor(Math.random()*4)];
+    conf.style.width=(5+Math.random()*10)+'px';
+    conf.style.height=(5+Math.random()*10)+'px';
+    document.body.appendChild(conf);
+  }
+}
+
+function moveNo(){
+  let btn=document.querySelector('.no');
+  btn.style.transform="translate("+ (Math.random()*200-100) +"px,"+ (Math.random()*200-100) +"px)";
+}
+</script>
+
+</body>
+</html>
